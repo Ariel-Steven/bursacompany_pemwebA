@@ -84,7 +84,7 @@
             </div>
 
             <div class="flex items-center gap-3 w-full xl:w-auto flex-shrink-0">
-                <a href="{{ route('company.settings') }}" class="flex-1 xl:flex-none flex items-center justify-center gap-2 bg-[#143E72] hover:bg-[#0c2c54] text-white font-extrabold text-sm py-3.5 px-6 rounded-2xl transition-all duration-200 shadow-md shadow-blue-900/10">
+                <a href="{{ route('company.profile.edit') }}" class="flex-1 xl:flex-none flex items-center justify-center gap-2 bg-[#143E72] hover:bg-[#0c2c54] text-white font-extrabold text-sm py-3.5 px-6 rounded-2xl transition-all duration-200 shadow-md shadow-blue-900/10">
                     <svg class="w-4 h-4 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
                         <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7" />
                         <path d="M18.5 2.5a2.121 2.121 0 1 1 3 3L12 15l-4 1 1-4z" />
