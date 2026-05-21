@@ -103,7 +103,9 @@
             <p class="text-[11px] font-bold text-slate-400 uppercase tracking-wider mb-2">Lowongan Aktif</p>
             <div class="flex items-baseline gap-2">
                 <span class="text-4xl font-extrabold text-[#113255]">{{ $activeJobsCount }}</span>
-                <span class="text-xs font-bold text-[#143E72] bg-blue-50 px-2 py-0.5 rounded">{{ $activeJobsCount > 0 ? '+2 bulan ini' : 'Baru' }}</span>
+                @if($activeJobsCount > 0)
+                <span class="text-xs font-bold text-[#143E72] bg-blue-50 px-2 py-0.5 rounded">+2 bulan ini</span>
+                @endif
             </div>
         </div>
 
@@ -136,12 +138,14 @@
                 <span class="text-4xl font-extrabold text-[#113255]">{{ $acceptedThisMonthCount }}</span>
             </div>
             
+            @if($acceptedThisMonthCount > 0)
             <!-- OVERLAPPING AVATARS STACK -->
             <div class="flex items-center -space-x-2.5 mt-2">
                 <div class="w-6 h-6 rounded-full bg-sky-200 border-2 border-white flex items-center justify-center text-[9px] font-bold text-sky-800">C</div>
                 <div class="w-6 h-6 rounded-full bg-amber-200 border-2 border-white flex items-center justify-center text-[9px] font-bold text-amber-800">A</div>
                 <div class="w-6 h-6 rounded-full bg-slate-900 border-2 border-white flex items-center justify-center text-[9px] font-bold text-white">+13</div>
             </div>
+            @endif
         </div>
 
     </div>
