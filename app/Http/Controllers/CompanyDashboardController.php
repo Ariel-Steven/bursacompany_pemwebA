@@ -192,4 +192,12 @@ class CompanyDashboardController extends Controller
 
         return redirect()->route('company.profile')->with('success', 'Profil perusahaan berhasil diperbarui.');
     }
+
+    /**
+     * Show the company settings page.
+     */
+    public function settings()
+    {
+        return view('company.settings');
+    }
 }

@@ -104,9 +104,9 @@
                 </a>
 
                 <!-- Pengaturan -->
-                <a href="#" class="group flex items-center px-4 py-3.5 rounded-xl text-sm font-bold text-slate-500 hover:text-slate-800 hover:bg-white/50 transition-all duration-200">
+                <a href="{{ route('company.settings') }}" class="group flex items-center justify-between px-4 py-3.5 rounded-xl text-sm font-bold transition-all duration-200 {{ request()->routeIs('company.settings') ? 'text-[#143E72] bg-white shadow-sm border-r-4 border-[#143E72]' : 'text-slate-500 hover:text-slate-800 hover:bg-white/50' }}">
                     <div class="flex items-center gap-3">
-                        <svg class="w-5 h-5 text-slate-400 group-hover:text-slate-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                        <svg class="w-5 h-5 {{ request()->routeIs('company.settings') ? 'text-[#143E72]' : 'text-slate-400 group-hover:text-slate-600' }}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
                             <circle cx="12" cy="12" r="3" />
                             <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
                         </svg>
@@ -123,21 +123,29 @@
     <div class="ml-sidebar flex flex-col min-h-screen">
         
         <!-- HEADER -->
-        <header class="h-20 px-8 flex items-center justify-between bg-transparent border-b border-transparent gap-4">
-            <!-- Search bar -->
-            <div class="relative flex-1 max-w-md">
-                <!-- Search icon -->
-                <div class="absolute inset-y-0 left-4 flex items-center pointer-events-none">
-                    <svg class="w-5 h-5 text-[#888888]" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-                        <circle cx="11" cy="11" r="8" />
-                        <line x1="21" y1="21" x2="16.65" y2="16.65" />
-                    </svg>
+        <header class="{{ request()->routeIs('company.settings') ? 'pt-[28px] px-8' : 'h-20 px-8' }} flex items-center justify-between bg-transparent border-b border-transparent gap-4">
+            @if(request()->routeIs('company.settings'))
+                <!-- Header Title for Settings -->
+                <div class="flex-1">
+                    @yield('header_title')
                 </div>
-                <input type="text" placeholder="Cari pelamar atau lowongan..." class="w-full py-2.5 pl-12 pr-4 bg-[#FEFAF0] hover:bg-[#F9F5EA] focus:bg-white text-sm text-slate-800 rounded-full border border-transparent focus:border-amber-200 outline-none transition-all duration-200 shadow-sm shadow-[#FEFAF0]/10 placeholder-[#888888]">
-            </div>
+            @else
+                <!-- Search bar -->
+                <div class="relative flex-1 max-w-md">
+                    <!-- Search icon -->
+                    <div class="absolute inset-y-0 left-4 flex items-center pointer-events-none">
+                        <svg class="w-5 h-5 text-[#888888]" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                            <circle cx="11" cy="11" r="8" />
+                            <line x1="21" y1="21" x2="16.65" y2="16.65" />
+                        </svg>
+                    </div>
+                    <input type="text" placeholder="Cari pelamar atau lowongan..." class="w-full py-2.5 pl-12 pr-4 bg-[#FEFAF0] hover:bg-[#F9F5EA] focus:bg-white text-sm text-slate-800 rounded-full border border-transparent focus:border-amber-200 outline-none transition-all duration-200 shadow-sm shadow-[#FEFAF0]/10 placeholder-[#888888]">
+                </div>
+            @endif
 
             <!-- Notifications, Messages, & User Profile -->
             <div class="flex items-center gap-6">
+                @unless(request()->routeIs('company.settings'))
                 <!-- Notifications icon with dot -->
                 <button class="relative p-2.5 bg-white text-[#555] rounded-full border border-[#EEE] hover:bg-slate-50 transition-colors shadow-sm">
                     <svg class="w-5.5 h-5.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
@@ -156,8 +164,10 @@
                     </svg>
                 </button>
 
+                @endunless
+
                 <!-- Vertical Divider -->
-                <div class="h-8 w-px bg-slate-200"></div>
+                <div class="h-8 w-px bg-blue-200"></div>
 
                 <!-- User Profile info -->
                 <div class="flex items-center gap-3">
