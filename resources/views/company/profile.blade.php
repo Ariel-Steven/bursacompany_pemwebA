@@ -102,7 +102,7 @@
 
             <!-- COMPANY PHOTOS PLACEHOLDER -->
             <div class="flex flex-col gap-4 mt-2">
-                <h3 class="text-[22px] font-extrabold text-[#113255] tracking-tight">Galeri {{ $company->name }}</h3>
+                <h3 class="text-[22px] font-extrabold text-[#113255] tracking-tight">Toko {{ $company->name }}</h3>
                 
                 @if($company->galleries->count() > 0)
                 <div class="grid grid-cols-2 md:grid-cols-3 gap-4">
